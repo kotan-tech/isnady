@@ -75,6 +75,7 @@ function sample_chain(): string
 
 /** The site's own glyphs: drawn in the app icon's manner — a gilt eight-pointed star on deep green, a sign inside. */
 const GLYPHS = [
+    'share' => '<circle cx="30.5" cy="16" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="24" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="30.5" cy="32" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20.4 22.3 7.2-4.6M20.4 25.7l7.2 4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     'chain' => '<circle cx="24" cy="15" r="2.6" fill="currentColor"/><circle cx="24" cy="24" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="24" cy="33" r="2.6" fill="currentColor"/><path d="M24 17.6v3.8M24 26.6v3.8" stroke="currentColor" stroke-width="1.8"/>',
     'narrator' => '<circle cx="24" cy="20" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 32c1-4.4 4-6.8 7.5-6.8s6.5 2.4 7.5 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
     'books' => '<path d="M16 15h5v18h-5zM22.5 15h5v18h-5zM29.4 15.6l4.2 1.1-4.6 16.6-4.2-1.1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>',
@@ -128,6 +129,15 @@ function window_shot(string $page, string $caption = '', bool $lazy = true): str
          . ($caption !== '' ? '<figcaption>' . h($caption) . '</figcaption>' : '') . '</figure>';
 }
 
+/** A card made with isnady's share sheet (isnady-mobile 0.4.1): the picture itself, as WhatsApp or Instagram shows it. */
+function share_card(int $n, string $cls = '', bool $story = false): string
+{
+    $lang = in_array(lang(), ['tr', 'en', 'ar'], true) ? lang() : (LANGS[lang()][2] === 'rtl' ? 'ar' : 'en');
+    [$w, $hgt] = $story ? [540, 960] : [640, 640];
+    return '<img class="card-img ' . h($cls) . '" src="/assets/shots/c-' . $lang . '-' . $n . '.webp" alt="' . h(t('sh_cards')) . '" width="' . $w
+         . '" height="' . $hgt . '" loading="lazy" decoding="async">';
+}
+
 /** The two stores, both "coming soon": our own buttons (the stores' badges are theirs to give once the app is in). */
 function store_buttons(): string
 {
@@ -148,7 +158,7 @@ function page_home(): array
         }
     }
     $figs .= '<div><dd>' . count(LANGS) . '</dd><dt>' . h(t('fig_langs')) . '</dt></div>';
-    $books = isset($m['books']) ? n($m['books']) : '40';
+    $books = isset($m['books']) ? n($m['books']) : '43';
 
     $feature = function (string $glyph, string $title, string $text, string $shot, array $points = [], bool $flip = false): string {
         $li = '';
@@ -169,8 +179,24 @@ function page_home(): array
         }
         return $out;
     };
-    $light = ['home', 'results', 'hadith', 'chain', 'sheet', 'narrator', 'books', 'book', 'settings'];
-    $dark = ['home', 'hadith', 'chain', 'narrator', 'books'];
+    $light = ['home', 'results', 'hadith', 'chain', 'sheet', 'narrator', 'share', 'sharechain', 'books', 'book', 'data', 'stats',
+              'explore', 'sira', 'learn', 'trees', 'settings'];
+    $dark = ['home', 'hadith', 'chain', 'narrator', 'share', 'books', 'data', 'stats'];
+
+    // sharing (isnady-mobile 0.4.1): the sheet on the phone, two cards fanned behind it, and a wall of cards under it
+    $ticks = '';
+    foreach (['sh_b1', 'sh_b2', 'sh_b3'] as $k) {
+        $ticks .= '<li>' . h(t($k)) . '</li>';
+    }
+    $wall = '';
+    foreach ([[1, false], [6, true], [3, false], [4, false], [5, false], [7, false]] as [$k, $story]) {
+        $wall .= '<figure class="' . ($story ? 'tall' : '') . '">' . share_card($k, '', $story) . '</figure>';
+    }
+    $share = '<section class="share-sec" id="share"><div class="wrap feature-in">'
+           . '<div class="feature-copy">' . glyph('share', 56) . '<h2>' . h(t('sh_title')) . '</h2><p>' . h(t('sh_text')) . '</p>'
+           . '<ul class="ticks">' . $ticks . '</ul></div>'
+           . '<div class="share-stage">' . share_card(2, 'fan l', true) . share_card(1, 'fan r') . phone('share') . '</div></div>'
+           . '<div class="wrap"><h3 class="wall-title">' . h(t('sh_cards')) . '</h3></div><div class="card-wall">' . $wall . '</div></section>';
 
     $promise = '';
     foreach (['offline' => 'p_offline', 'private' => 'p_private', 'untouched' => 'p_books', 'open' => 'p_open'] as $g => $k) {
@@ -208,6 +234,7 @@ function page_home(): array
           . $feature('narrator', t('f2_title'), t('f2_text'), phone('sheet'), [], true)
           . $feature('books', t('f3_title', ['n' => $books]), t('f3_text'), phone('books'))
           . $feature('search', t('f4_title'), t('f4_text'), phone('results'), [], true)
+          . $share
           . '<section class="screens" id="screens"><div class="wrap">'
           . '<div class="sec-head"><div><h2>' . h(t('screens_title')) . '</h2><p>' . h(t('screens_text')) . '</p></div>'
           . '<div class="seg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-show="light">' . h(t('theme_light'))

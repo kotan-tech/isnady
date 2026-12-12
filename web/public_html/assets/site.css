@@ -193,6 +193,42 @@ html[dir="ltr"] .mark { text-align: left; }
                         background: radial-gradient(circle, color-mix(in srgb, var(--brand) 14%, transparent), transparent 68%); }
 .feature-shot .phone { position: relative; z-index: 1; --pw: 300px; }
 
+/* sharing (0.0.10): a deep band, the share sheet on the phone with two cards fanned behind it, then a wall of cards */
+.share-sec { padding: 96px 0 80px; color: var(--on-deep);
+             background: radial-gradient(120% 90% at 85% 10%, var(--brand2), var(--deep) 55%, var(--deeper)); }
+.share-sec .feature-copy p { color: var(--on-deep2); }
+.share-sec .glyph { color: var(--gold-l); }
+.share-sec .ticks li { color: var(--on-deep); }
+.share-sec .ticks li::before { border-color: var(--gold-l); }
+.share-stage { position: relative; min-height: 600px; }
+.share-stage .phone { --pw: 290px; position: absolute; top: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); z-index: 2; }
+[dir="rtl"] .share-stage .phone { transform: translate(50%, -50%); }
+.share-stage .fan { position: absolute; top: 50%; inset-inline-start: 50%; height: auto; border-radius: 14px; z-index: 1;
+                    box-shadow: 0 26px 60px rgba(0, 0, 0, .38), 0 0 0 1px rgba(255, 255, 255, .08); }
+.share-stage .fan.l { width: 200px; transform: translate(-128%, -44%) rotate(-8deg); }
+.share-stage .fan.r { width: 236px; transform: translate(24%, -78%) rotate(7deg); }
+[dir="rtl"] .share-stage .fan.l { transform: translate(128%, -44%) rotate(8deg); }
+[dir="rtl"] .share-stage .fan.r { transform: translate(-24%, -78%) rotate(-7deg); }
+.wall-title { margin: 56px 0 18px; font-size: 1.25rem; font-weight: 600; color: var(--on-deep2); }
+.card-wall { display: flex; align-items: flex-end; gap: 22px; overflow-x: auto; scroll-snap-type: x mandatory;
+             padding: 6px max(24px, calc((100vw - 1152px) / 2)) 18px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .2) transparent; }
+.card-wall figure { margin: 0; flex: none; width: 270px; scroll-snap-align: center; }
+.card-wall figure.tall { width: 228px; }
+.card-img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.card-wall .card-img { box-shadow: 0 18px 40px rgba(0, 0, 0, .32); }
+@media (max-width: 1060px) {
+  .share-stage { min-height: 560px; }
+}
+@media (max-width: 760px) {
+  .share-sec { padding: 64px 0 56px; }
+  .share-stage { min-height: 470px; }
+  .share-stage .phone { --pw: 220px; }
+  .share-stage .fan.l { width: 150px; }
+  .share-stage .fan.r { width: 172px; }
+  .card-wall figure { width: 220px; }
+  .card-wall figure.tall { width: 186px; }
+}
+
 /* the screens: one strip, light or dark */
 .screens { padding: 88px 0 72px; background: var(--sunk); border-block: 1px solid var(--line); }
 .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; flex-wrap: wrap; }
