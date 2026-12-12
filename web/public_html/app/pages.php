@@ -113,7 +113,7 @@ function phone(string $page, string $scheme = 'light', string $cls = '', ?string
     if (!in_array($lang, ['tr', 'en', 'ar'], true)) {
         $lang = LANGS[$lang][2] === 'rtl' ? 'ar' : 'en';     // the screens are shot in three of the nineteen
     }
-    $src = "/assets/shots/m-$lang-$scheme-$page.webp";
+    $src = "/assets/shots/m-$lang-$scheme-$page.webp?v=" . SITE_VERSION;
     $alt = 'isnady — ' . t('sc_' . $page);
     return '<span class="phone ' . h($cls) . '"><img src="' . h($src) . '" alt="' . h($alt) . '" width="390" height="844"'
          . ($lazy ? ' loading="lazy"' : ' fetchpriority="high"') . ' decoding="async"></span>';
@@ -123,7 +123,7 @@ function phone(string $page, string $scheme = 'light', string $cls = '', ?string
 function window_shot(string $page, string $caption = '', bool $lazy = true): string
 {
     $lang = lang() === 'tr' ? 'tr' : 'en';
-    $src = "/assets/shots/d-$lang-py-$page.webp";
+    $src = "/assets/shots/d-$lang-py-$page.webp?v=" . SITE_VERSION;
     return '<figure class="window"><span class="win-bar" aria-hidden="true"><b>isnady</b></span>'
          . '<img src="' . h($src) . '" alt="' . h($caption ?: 'isnady') . '" width="1440" height="900"' . ($lazy ? ' loading="lazy"' : '') . ' decoding="async">'
          . ($caption !== '' ? '<figcaption>' . h($caption) . '</figcaption>' : '') . '</figure>';
@@ -134,7 +134,7 @@ function share_card(int $n, string $cls = '', bool $story = false): string
 {
     $lang = in_array(lang(), ['tr', 'en', 'ar'], true) ? lang() : (LANGS[lang()][2] === 'rtl' ? 'ar' : 'en');
     [$w, $hgt] = $story ? [540, 960] : [640, 640];
-    return '<img class="card-img ' . h($cls) . '" src="/assets/shots/c-' . $lang . '-' . $n . '.webp" alt="' . h(t('sh_cards')) . '" width="' . $w
+    return '<img class="card-img ' . h($cls) . '" src="/assets/shots/c-' . $lang . '-' . $n . '.webp?v=' . SITE_VERSION . '" alt="' . h(t('sh_cards')) . '" width="' . $w
          . '" height="' . $hgt . '" loading="lazy" decoding="async">';
 }
 
@@ -234,7 +234,6 @@ function page_home(): array
           . $feature('narrator', t('f2_title'), t('f2_text'), phone('sheet'), [], true)
           . $feature('books', t('f3_title', ['n' => $books]), t('f3_text'), phone('books'))
           . $feature('search', t('f4_title'), t('f4_text'), phone('results'), [], true)
-          . $share
           . '<section class="screens" id="screens"><div class="wrap">'
           . '<div class="sec-head"><div><h2>' . h(t('screens_title')) . '</h2><p>' . h(t('screens_text')) . '</p></div>'
           . '<div class="seg-tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-show="light">' . h(t('theme_light'))
@@ -247,6 +246,7 @@ function page_home(): array
           . '<section class="promises"><div class="wrap"><ul>' . $promise . '</ul></div></section>'
           . '<section class="desk-teaser"><div class="wrap desk-in"><div class="desk-copy"><h2>' . h(t('dt_title')) . '</h2><p>' . h(t('dt_text')) . '</p>'
           . '<p><a class="btn" href="/desktop">' . h(t('dt_go')) . '</a></p></div>' . window_shot('stats') . '</div></section>'
+          . $share
           . '<section class="store-sec" id="store"><div class="wrap store-in"><img src="/assets/icon-192.png" alt="" width="96" height="96" class="app-icon" loading="lazy">'
           . '<h2>' . h(t('store_title')) . '</h2><p>' . h(t('store_text')) . '</p>' . store_buttons() . '</div></section>'
           . '<section class="faq" id="faq"><div class="wrap faq-in"><h2>' . h(t('faq_title')) . '</h2><div class="qa">' . $faq . '</div></div></section>';
